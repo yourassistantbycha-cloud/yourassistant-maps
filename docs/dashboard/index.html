@@ -87,7 +87,7 @@ label{font-size:14px;font-weight:700;display:grid;gap:4px}
 <label style="margin-top:12px">Kata sandi<input id="pw" type="password" autocomplete="current-password" required></label>
 <p id="lkE" role="alert" style="color:var(--red);font-weight:700;margin:10px 0 0" hidden></p>
 <div class="act"><button class="pri" type="submit" id="lkB">Masuk</button></div></form>
-<p style="font-size:13px;color:var(--soft);margin:16px 0 0">Masuk dengan akun yang dibuat di Supabase (Authentication → Users). Sesi berakhir saat tab ditutup atau kamu menekan Keluar.</p>
+<p style="font-size:13px;color:var(--soft);margin:16px 0 0">Masuk dengan akun yang dibuat di Supabase (Authentication → Users). Login diingat di browser ini sampai kamu menekan Keluar. Tekan Keluar kalau laptop dipakai orang lain.</p>
 </div></section>
 <main class="wrap" id="app" hidden>
 <section id="v-ringkasan" hidden>
@@ -286,7 +286,7 @@ setTheme(theme);$('#thm').onclick=()=>setTheme(theme==='dark'?'light':'dark');
 /* Isi dua nilai ini dari Supabase: Project Settings → API (Project URL dan anon/publishable key). Kunci anon memang aman dipasang di halaman publik; data tetap terkunci oleh Row Level Security. */
 const SUPABASE_URL='https://ppqmepnrwkivwnrlbcyj.supabase.co',SUPABASE_KEY='sb_publishable_8WiyLcERP6TRs2IAFfn19A_XqE3CEA9';
 const configured=/^https:\/\//.test(SUPABASE_URL)&&SUPABASE_KEY.length>20;
-const sb=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true}}):null;
+const sb=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}}):null;
 let tok=null;
 const COLS=['clients','incidents','reports'];
 const chk=r=>{if(r.error){if(r.status===401||/JWT|auth/i.test(r.error.message||'')){tok=null;gate();throw{code:'auth'}}throw{code:'http',e:r.error}}return r.data};
