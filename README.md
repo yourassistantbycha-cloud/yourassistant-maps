@@ -2,19 +2,17 @@
 
 Repo ini terpisah dari proyek FADE.
 
-| Bagian | Folder | Tayang di |
+| Bagian | File | Alamat |
 |---|---|---|
-| Landing page (publik) | `docs/` | GitHub Pages: https://yourassistantbycha-cloud.github.io/yourassistant-maps/ |
-| Dashboard klien (privat, wajib login) | `dashboard/` + `Dockerfile` | Sumopod (container) |
+| Landing page (publik) | `docs/index.html` | https://yourassistantbycha-cloud.github.io/yourassistant-maps/ |
+| Dashboard klien (wajib login) | `docs/dashboard/index.html` | https://yourassistantbycha-cloud.github.io/yourassistant-maps/dashboard/ |
+| Struktur database | `supabase/schema.sql` | dijalankan di Supabase |
 
-## Deploy dashboard di Sumopod
-1. Buat aplikasi/container baru dari repo ini (pakai `Dockerfile` di root).
-2. Port aplikasi: **8090**.
-3. Pasang **persistent storage / volume** ke path **`/pb/pb_data`**. Tanpa ini, data klien hilang setiap kali container di-restart.
-4. Environment variable:
-   - `PB_ADMIN_EMAIL` = email login dashboard
-   - `PB_ADMIN_PASSWORD` = kata sandi kuat (min. 10 karakter)
-5. Buka alamat aplikasi → login dengan email & sandi di atas. Koleksi data (`clients`, `incidents`, `reports`) dibuat otomatis saat login pertama, hanya bisa diakses admin.
-6. Panel admin PocketBase ada di `/_/` (login dengan akun yang sama).
+## Menyambungkan dashboard ke Supabase (sekali saja)
+1. Supabase → **SQL Editor** → tempel isi `supabase/schema.sql` → **Run**.
+2. **Authentication → Sign In / Providers**: matikan *Allow new users to sign up* (supaya orang lain tidak bisa daftar).
+3. **Authentication → Users → Add user**: buat akun login dashboard (email + kata sandi kuat, centang *Auto Confirm*).
+4. **Project Settings → API**: salin *Project URL* dan *anon / publishable key*, lalu isi `SUPABASE_URL` dan `SUPABASE_KEY` di `docs/dashboard/index.html`.
 
-Data klien **tidak** disimpan di repo ini.
+Kunci *anon* memang dirancang untuk dipasang di halaman publik. Data tetap terkunci oleh Row Level Security: hanya akun yang login yang bisa membaca dan mengubah datanya sendiri.
+**Jangan pernah** memasang kunci `service_role` di file mana pun di repo ini.
