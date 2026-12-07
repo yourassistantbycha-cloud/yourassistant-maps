@@ -99,6 +99,7 @@ label{font-size:14px;font-weight:700;display:grid;gap:4px}
 <div class="box" style="background:var(--pink);color:#111"><div class="l" style="color:#333">Insiden terbuka</div><div class="n" id="k3">–</div></div>
 <div class="box"><div class="l">Profil belum dicek 7 hari</div><div class="n" id="k4">–</div></div>
 </div>
+<div class="box todo" style="margin-bottom:24px"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><h2 style="font-size:26px;margin-bottom:6px">Tagihan</h2><span style="font-size:13px;color:var(--soft);font-weight:700">Diingatkan H-1 sebelum jatuh tempo</span></div><div id="bill"></div></div>
 <div class="two">
 <div class="box todo"><h2 style="font-size:26px;margin-bottom:10px">Perlu tindakan</h2><div id="todo"></div></div>
 <div class="box todo"><h2 style="font-size:26px;margin-bottom:10px">Komposisi paket</h2><div class="mix" id="mix"></div>
@@ -137,10 +138,11 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <label>Website asli<input name="website"></label>
 <label>Link Google Maps<input name="maps" placeholder="https://maps.app.goo.gl/…"></label>
 <label>Tanggal mulai<input name="mulai" type="date"></label>
+<label>Jatuh tempo berikutnya<input name="jt" type="date"></label>
 <label>Status proteksi<select name="sp"><option>aman</option><option>waspada</option><option>bahaya</option></select></label>
 </div>
 <label style="margin-top:14px">Catatan<textarea name="catatan" rows="2"></textarea></label>
-<p style="font-size:13px;color:var(--soft);margin:10px 0 0">Biaya bulanan terisi otomatis dari paket (Basic Rp250rb, Plus Rp450rb, proteksi Rp150rb). Ubah bila ada harga promo.</p>
+<p style="font-size:13px;color:var(--soft);margin:10px 0 0">Jatuh tempo diisi untuk paket bulanan: tagihan pertama dibuat setelah undangan Manager diterima. Biaya bulanan terisi otomatis dari paket (Basic Rp250rb, Plus Rp450rb, proteksi Rp150rb). Ubah bila ada harga promo.</p>
 <div class="act"><button class="pri" type="submit">Simpan</button><button type="button" id="cC">Batal</button><button type="button" class="dang" id="dC" hidden>Hapus klien</button></div>
 <p id="cDel" hidden style="font-weight:700;margin:10px 0 0">Yakin hapus? <button type="button" class="dang sm" id="dYes">Ya, hapus</button> <button type="button" class="sm" id="dNo">Tidak</button></p>
 </form>
@@ -199,6 +201,11 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp'+Math.round(+n||0).toLocaleString('id-ID');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+const daysUntil=s=>{if(!s)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((parseD(s)-t)/864e5)};
+const nextMonth=s=>{const d=parseD(s);const day=d.getDate();const n=new Date(d.getFullYear(),d.getMonth()+1,1);n.setDate(Math.min(day,new Date(n.getFullYear(),n.getMonth()+1,0).getDate()));return fmtD(n)};
+const tglID=s=>parseD(s).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
 const daysSince=s=>{if(!s)return 999;const [y,m,d]=s.split('-').map(Number);return Math.floor((new Date()-new Date(y,m-1,d))/864e5)};
 let db=null,C=[],I=[],R=[],editId=null;
 const note=t=>{const n=$('#note');n.textContent=t;n.style.display=t?'block':'none'};
@@ -217,7 +224,11 @@ const open=I.filter(i=>i.status==='terbuka');
 const stale=act.filter(c=>c.proteksi==='ya'&&daysSince(c.cek)>7);
 $('#k1').textContent=act.length;$('#k2').textContent=rp(mrr);$('#k3').textContent=open.length;$('#k4').textContent=stale.length;
 $('#sub').textContent=C.length?`${C.length} usaha tercatat · ${C.filter(c=>c.status==='prospek').length} prospek`:'Belum ada data. Mulai dari tab Klien.';
-const todo=[...open.map(i=>({t:'bahaya',a:i.jenis,b:cname(i.klien)+' · '+(i.detail||''),h:'#insiden'})),
+const bills=C.filter(c=>c.status==='aktif'&&(+c.biaya||0)>0&&c.jt).map(c=>({c,d:daysUntil(c.jt)})).filter(x=>x.d<=7).sort((a,b)=>a.d-b.d);
+const lbl=d=>d<0?['terlambat '+(-d)+' hari','bahaya']:d===0?['jatuh tempo hari ini','bahaya']:d===1?['H-1 · besok','waspada']:['dalam '+d+' hari','info'];
+const remind=(c,d)=>{const msg=`Halo ${c.pemilik||'Bapak/Ibu'}, mengingatkan tagihan ${c.paket}${c.proteksi==='ya'?' + Jaga Profil':''} untuk ${c.nama} sebesar ${rp(c.biaya)}, jatuh tempo ${tglID(c.jt)}. Terima kasih sudah mempercayakan profil Google Maps-nya kepada kami 🙏\n\nCha · yourassistant by Cha`;return c.wa?`https://wa.me/${waNum(c.wa)}?text=${encodeURIComponent(msg)}`:''};
+$('#bill').innerHTML=bills.length?bills.map(({c,d})=>{const [t,k]=lbl(d);const u=remind(c,d);return `<div class="item"><span class="tag t-${k}">${esc(t)}</span><div style="flex:1"><b>${esc(c.nama)}</b> · ${rp(c.biaya)}<div style="font-size:14px;color:var(--soft)">Jatuh tempo ${esc(tglID(c.jt))}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${u?`<a class="btn sm" href="${esc(u)}">Kirim pengingat WA</a>`:''}<button class="sm pri" data-paid="${esc(c.id)}">Tandai lunas</button></div></div>`}).join(''):'<p class="empty">Tidak ada tagihan dalam 7 hari ke depan.</p>';
+const todo=[...bills.filter(x=>x.d<=1).map(({c,d})=>({t:d<=0?'bahaya':'waspada',a:'Tagihan '+lbl(d)[0],b:c.nama+' · '+rp(c.biaya),h:'#ringkasan'})),...open.map(i=>({t:'bahaya',a:i.jenis,b:cname(i.klien)+' · '+(i.detail||''),h:'#insiden'})),
 ...C.filter(c=>c.sp==='bahaya'||c.sp==='waspada').map(c=>({t:c.sp,a:'Status proteksi '+c.sp,b:c.nama,h:'#klien'})),
 ...stale.map(c=>({t:'waspada',a:'Belum dicek '+(c.cek?daysSince(c.cek)+' hari':'sama sekali'),b:c.nama,h:'#klien'})),
 ...C.filter(c=>c.status==='aktif'&&c.peran==='Belum diundang').map(c=>({t:'info',a:'Minta undangan Manager',b:c.nama,h:'#klien'}))];
@@ -226,7 +237,7 @@ const pk=['Rapikan profil','Profil baru','Kelola Basic','Kelola Plus'];const tot
 $('#mix').innerHTML=[...pk.map(p=>[p,act.filter(c=>c.paket===p).length]),['Proteksi',act.filter(c=>c.proteksi==='ya').length]].map(([p,n])=>`<div class="row"><span>${esc(p)}</span><span class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></span><span style="text-align:right">${n}</span></div>`).join('');
 const q=$('#q').value.toLowerCase();
 const list=C.filter(c=>!q||[c.nama,c.kota,c.kategori].join(' ').toLowerCase().includes(q));
-$('#tC').innerHTML=list.map(c=>`<tr><td><b>${esc(c.nama)}</b><div style="font-size:13px;color:var(--soft)">${esc([c.kategori,c.kota].filter(Boolean).join(' · '))}</div></td><td>${esc(c.status)}</td><td>${esc(c.paket)}</td><td>${c.proteksi==='ya'?`<span class="tag t-${esc(c.sp||'aman')}">${esc(c.sp||'aman')}</span>`:'–'}</td><td class="num">${rp(c.biaya)}</td><td>${c.cek?esc(c.cek):'–'}</td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-ck="${esc(c.id)}">Sudah dicek</button><button class="sm" data-ed="${esc(c.id)}">Ubah</button>${c.wa?`<a class="btn sm" href="https://wa.me/${esc(waNum(c.wa))}">WA</a>`:''}${/^https:\/\//.test(c.maps||'')?`<a class="btn sm" href="${esc(c.maps)}">Maps</a>`:''}</div></td></tr>`).join('');
+$('#tC').innerHTML=list.map(c=>`<tr><td><b>${esc(c.nama)}</b><div style="font-size:13px;color:var(--soft)">${esc([c.kategori,c.kota].filter(Boolean).join(' · '))}</div></td><td>${esc(c.status)}</td><td>${esc(c.paket)}</td><td>${c.proteksi==='ya'?`<span class="tag t-${esc(c.sp||'aman')}">${esc(c.sp||'aman')}</span>`:'–'}</td><td class="num">${rp(c.biaya)}</td><td>${c.cek?esc(c.cek):'–'}${c.jt?`<div style="font-size:12px;color:var(--soft)">Tagih: ${esc(c.jt)}</div>`:''}</td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-ck="${esc(c.id)}">Sudah dicek</button><button class="sm" data-ed="${esc(c.id)}">Ubah</button>${c.wa?`<a class="btn sm" href="https://wa.me/${esc(waNum(c.wa))}">WA</a>`:''}${/^https:\/\//.test(c.maps||'')?`<a class="btn sm" href="${esc(c.maps)}">Maps</a>`:''}</div></td></tr>`).join('');
 $('#eC').hidden=C.length>0;
 const opts=C.map(c=>`<option value="${esc(c.id)}">${esc(c.nama)}</option>`).join('');
 const keep=[$('#iK').value,$('#rK').value];$('#iK').innerHTML=opts;$('#rK').innerHTML=opts;if(keep[0])$('#iK').value=keep[0];if(keep[1])$('#rK').value=keep[1];
@@ -258,6 +269,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 if(b.dataset.ed)openC(C.find(c=>c.id===b.dataset.ed));
 if(b.dataset.ck){const c=C.find(x=>x.id===b.dataset.ck);if(c&&c.cek!==today())await save(()=>db.collection('clients').doc(c.id).update({cek:today()}),'Dicatat: '+c.nama+' sudah dicek hari ini.')}
 if(b.dataset.done)await save(()=>db.collection('incidents').doc(b.dataset.done).update({status:'selesai'}),'Insiden ditandai selesai.');
+if(b.dataset.paid){const c=C.find(x=>x.id===b.dataset.paid);if(c&&c.jt)await save(()=>db.collection('clients').doc(c.id).update({jt:nextMonth(c.jt),lunasTerakhir:today()}),'Lunas dicatat. Jatuh tempo berikutnya: '+tglID(nextMonth(c.jt)))}
 if(b.dataset.lr){const r=R.find(x=>x.id===b.dataset.lr);if(r){fill($('#fR'),r);preview();$('#fR').scrollIntoView({behavior:'smooth'})}}});
 
 const fI=$('#fI');
