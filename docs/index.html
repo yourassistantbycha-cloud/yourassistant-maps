@@ -44,6 +44,7 @@ yourassistant by Cha</a>
 <a href="https://wa.me/6287814830412?text=Halo%20Cha%2C%20saya%20mau%20audit%20gratis%20Google%20Maps.%20Nama%20usaha%3A%20%0ALink%20Maps%3A%20" style="text-decoration: none; background: #F6C344; color: #241510; padding: 8px 8px 8px 24px; border-radius: 999px; font-weight: 800; font-size: 17px; min-height: 52px; display: inline-flex; align-items: center; gap: 14px">Minta audit gratis<span style="width: 38px; height: 38px; border-radius: 50%; background: #241510; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F6C344" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
 <a href="#paket" style="text-decoration: none; color: #241510; font-weight: 700; font-size: 16px; padding: 14px 8px; min-height: 48px; display: inline-flex; align-items: center">Lihat paket</a>
 </div>
+<p style="margin: 18px 0 0; display: inline-flex; gap: 8px; align-items: center; background: #DDF3E8; color: #1B6B44; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800">✓ Bayar setelah kami resmi jadi pengelola profil Anda</p>
 <p style="margin: 18px 0 0; font-size: 15px; color: #6E5448">WhatsApp 0878-1483-0412 · yourassistantbycha@gmail.com</p>
 </div>
 
@@ -90,7 +91,7 @@ yourassistant by Cha</a>
 <section id="paket" style="max-width: 1180px; margin: 0 auto; padding: 24px 24px 80px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 32px">
 <h2 style="margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -0.01em">Paket dan harga</h2>
-<p style="margin: 0; font-size: 16px; color: #6E5448; max-width: 420px; line-height: 1.6">Bayar di muka, berhenti kapan saja dengan pemberitahuan satu bulan.</p>
+<p style="margin: 0; font-size: 16px; color: #6E5448; max-width: 420px; line-height: 1.6">Bayar setelah kami resmi menjadi pengelola profil Anda. Paket bulanan dibayar di awal periode, berhenti kapan saja dengan pemberitahuan satu bulan.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
 <div style="background: #F28C45; border-radius: 28px; padding: 26px; color: #241510">
@@ -115,7 +116,7 @@ yourassistant by Cha</a>
 <div style="font-size: 14px; font-weight: 700; color: #DDF3E8">Bulanan · paling lengkap</div>
 <h3 style="margin: 4px 0 6px; font-size: 24px; font-weight: 800">Kelola Plus</h3>
 <div style="font-size: 34px; font-weight: 800; margin-bottom: 14px">Rp450rb<span style="font-size: 16px; font-weight: 600">/bln</span></div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #F1FAF5">Semua di Basic, plus 8 postingan, 10 foto, tanya-jawab, template minta ulasan via WA, laporan dan saran.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #F1FAF5">Semua di Basic, plus 8 postingan, 10 foto, info layanan lengkap untuk jawaban AI Google, template minta ulasan via WA, laporan dan saran.</p>
 </div>
 </div>
 <a href="#proteksi" style="margin-top: 16px; text-decoration: none; background: #4A2318; color: #FFFFFF; border-radius: 28px; padding: 24px 26px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between">
@@ -179,7 +180,7 @@ yourassistant by Cha</a>
 <div style="padding: 16px 20px 6px"><div style="font-size: 20px; font-weight: 800">Bengkel Maju Motor</div><div style="font-size: 14px; color: #6E5448">{{ pk.rating }}</div></div>
 <div style="padding: 8px 20px; font-size: 14px; line-height: 1.6; border-top: 1px solid #F2E1CF"><strong>Foto:</strong> {{ pk.foto }}</div>
 <div style="padding: 8px 20px; font-size: 14px; line-height: 1.6; border-top: 1px solid #F2E1CF"><strong>{{ pk.postT }}</strong><br>{{ pk.postD }}</div>
-<div style="padding: 8px 20px; font-size: 14px; line-height: 1.6; border-top: 1px solid #F2E1CF"><strong>Tanya-jawab:</strong> {{ pk.qa }}</div>
+<div style="padding: 8px 20px; font-size: 14px; line-height: 1.6; border-top: 1px solid #F2E1CF"><strong>Info layanan:</strong> {{ pk.qa }}</div>
 <div style="padding: 8px 20px 18px; font-size: 14px; line-height: 1.6; border-top: 1px solid #F2E1CF"><strong>Andi · 5 ★</strong> "Cepat, harga jelas di depan."<div style="margin-top: 6px; padding: 10px 12px; background: #FDF3E7; border-radius: 12px; font-size: 13px">{{ pk.reply }}</div></div>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border-radius: 28px; padding: 20px">
@@ -370,8 +371,8 @@ const svc = [
           gets: ['Balas ulasan', '4 postingan + 5 foto baru per bulan', 'Update jam libur', 'Laporan bulanan (Excel/Word/WA)'],
           note: 'Ilustrasi. Cocok untuk usaha yang ingin profilnya tetap rapi tanpa repot.' },
         { label: 'Kelola Plus', name: 'Kelola Plus', biz: 'Contoh: Bengkel Maju Motor, bulan ke-3', price: 'Rp450rb/bulan', beforeTitle: 'Dengan Basic saja', afterTitle: 'Dengan Kelola Plus',
-          before: ['Ulasan bertambah hanya dari yang berinisiatif sendiri', 'Pertanyaan "bisa QRIS?" belum dijawab', 'Postingan sebatas info', 'Belum tahu promo mana yang mendatangkan telepon'],
-          after: ['Template WA dan QR kasir untuk minta ulasan jujur', 'Semua tanya-jawab di profil terjawab', '8 postingan dengan tombol Telepon/Chat', 'Saran bulanan dari data: promo mana yang berhasil'],
+          before: ['Ulasan bertambah hanya dari yang berinisiatif sendiri', 'Info layanan dan cara bayar belum lengkap', 'Postingan sebatas info', 'Belum tahu promo mana yang mendatangkan telepon'],
+          after: ['Template WA dan QR kasir untuk minta ulasan jujur', 'Info layanan dan pembayaran lengkap, mudah dibaca AI Google', '8 postingan dengan tombol Telepon/Chat', 'Saran bulanan dari data: promo mana yang berhasil'],
           gets: ['Semua isi Basic', '8 postingan + 10 foto per bulan', 'Kampanye minta ulasan', 'Laporan + saran perbaikan'],
           note: 'Ilustrasi. Hasil bertahap dan berbeda tiap usaha; tidak ada jaminan peringkat.' },
         { label: 'Jaga Profil', name: 'Proteksi nomor dan data', biz: 'Contoh: Resto Saung Kuring', price: 'Rp150rb/bulan (promo, normal Rp200rb)', beforeTitle: 'Yang terjadi tanpa penjaga', afterTitle: 'Yang terjadi dengan Jaga Profil',
@@ -384,11 +385,11 @@ const svc = [
     const tabOn = 'font: inherit; font-size: 15px; font-weight: 800; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 2px solid #241510; background: #241510; color: #FFFFFF; cursor: pointer';
     const tabOff = 'font: inherit; font-size: 15px; font-weight: 800; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 2px solid #241510; background: #FFFFFF; color: #241510; cursor: pointer';
 const PK = {
-      b: { rating: '4,6 ★ (38) · Bengkel sepeda motor', foto: '29 foto, terbaru 1 minggu lalu', postT: 'Postingan · Libur Natal', postD: 'Tutup 25 Des, buka lagi 26 Des pukul 08.00.', qa: '1 pertanyaan belum dijawab', reply: 'Terima kasih, Kak Andi. Sampai jumpa di servis berikutnya.',
-        t: [[1,'Balas semua ulasan baru'],[1,'4 postingan (info, promo, jam libur)'],[1,'5 foto baru dari pemilik'],[1,'Update jam libur'],[1,'Laporan singkat bulanan'],[0,'Jawab tanya-jawab'],[0,'Kampanye minta ulasan via WA'],[0,'Saran perbaikan dari data']],
+      b: { rating: '4,6 ★ (38) · Bengkel sepeda motor', foto: '29 foto, terbaru 1 minggu lalu', postT: 'Postingan · Libur Natal', postD: 'Tutup 25 Des, buka lagi 26 Des pukul 08.00.', qa: 'Daftar layanan dan cara bayar belum lengkap', reply: 'Terima kasih, Kak Andi. Sampai jumpa di servis berikutnya.',
+        t: [[1,'Balas semua ulasan baru'],[1,'4 postingan (info, promo, jam libur)'],[1,'5 foto baru dari pemilik'],[1,'Update jam libur'],[1,'Laporan singkat bulanan'],[0,'Lengkapi info layanan dan atribut'],[0,'Kampanye minta ulasan via WA'],[0,'Saran perbaikan dari data']],
         bars: [14,16,17], sum: 'Profil terjaga rapi dan responsif. Pertumbuhannya pelan, karena ulasan baru hanya datang dari pelanggan yang berinisiatif sendiri.' },
-      p: { rating: '4,7 ★ (61) · Bengkel sepeda motor', foto: '44 foto, terbaru 2 hari lalu', postT: 'Postingan · Promo servis + cek rem gratis', postD: 'Berlaku s.d. 31 Des. Tekan Chat untuk booking antrean.', qa: '"Bisa bayar QRIS?" Dijawab: bisa, QRIS dan transfer.', reply: 'Terima kasih, Kak Andi. Senang harganya jelas buat Kakak. Jangan lupa servis rutin tiap 2 bulan ya.',
-        t: [[1,'Balas semua ulasan baru'],[1,'8 postingan, promo dengan tombol Chat'],[1,'10 foto baru: hasil kerja, tim, ruang tunggu'],[1,'Update jam libur'],[1,'Jawab tanya-jawab'],[1,'Kampanye minta ulasan via WA dan QR kasir'],[1,'Laporan + saran bulan depan'],[1,'Uji promo mana yang paling banyak ditelepon']],
+      p: { rating: '4,7 ★ (61) · Bengkel sepeda motor', foto: '44 foto, terbaru 2 hari lalu', postT: 'Postingan · Promo servis + cek rem gratis', postD: 'Berlaku s.d. 31 Des. Tekan Chat untuk booking antrean.', qa: 'Lengkap: servis, oli, ban, kelistrikan · bayar QRIS dan transfer', reply: 'Terima kasih, Kak Andi. Senang harganya jelas buat Kakak. Jangan lupa servis rutin tiap 2 bulan ya.',
+        t: [[1,'Balas semua ulasan baru'],[1,'8 postingan, promo dengan tombol Chat'],[1,'10 foto baru: hasil kerja, tim, ruang tunggu'],[1,'Update jam libur'],[1,'Lengkapi info layanan dan atribut'],[1,'Kampanye minta ulasan via WA dan QR kasir'],[1,'Laporan + saran bulan depan'],[1,'Uji promo mana yang paling banyak ditelepon']],
         bars: [15,22,29], sum: 'Ulasan bertambah lebih cepat karena pelanggan puas diminta secara aktif. Profil makin meyakinkan, dan saran bulanan membuat promo makin tepat sasaran.' }
     };
     const pkey = this.state.pkg || 'b';
@@ -444,8 +445,9 @@ const PK = {
         { no: '1', color: '#F6C344', title: 'Audit gratis', text: 'Kami cek profil Anda dan tunjukkan masalah terbesarnya, dibanding pesaing terdekat.' },
         { no: '2', color: '#F28C45', title: 'Pilih paket', text: 'Mulai dari rapikan sekali bayar, atau langsung kelola bulanan.' },
         { no: '3', color: '#F4A6BD', title: 'Undang kami', text: 'Anda tetap pemilik dan mengundang kami sebagai pengelola, dengan izin tertulis.' },
-        { no: '4', color: '#8FD3B0', title: 'Kami rapikan', text: 'Info, foto, layanan, dan pin lokasi dibenahi, lengkap dengan bukti sebelum dan sesudah.' },
-        { no: '5', color: '#F6C344', title: 'Rawat dan lapor', text: 'Ulasan dibalas, postingan rutin, laporan bulanan: dilihat, telepon, rute.' }
+        { no: '4', color: '#8FD3B0', title: 'Baru bayar', text: 'Pembayaran setelah undangan kami terima. Anda tidak perlu bayar duluan.' },
+        { no: '5', color: '#F28C45', title: 'Kami rapikan', text: 'Info, foto, layanan, dan pin lokasi dibenahi, lengkap dengan bukti sebelum dan sesudah.' },
+        { no: '6', color: '#F6C344', title: 'Rawat dan lapor', text: 'Ulasan dibalas, postingan rutin, laporan bulanan: dilihat, telepon, rute.' }
       ],
       faqs: [
         { q: 'Apakah saya harus memberikan sandi akun Google?', a: 'Tidak. Anda mengundang kami sebagai pengelola dari dashboard Google Business Profile, dan bisa mencabut akses kapan saja.' },
@@ -453,6 +455,8 @@ const PK = {
         { q: 'Siapa yang membalas ulasan?', a: 'Kami menyiapkan balasan dengan gaya usaha Anda. Balasan untuk ulasan negatif selalu kami konfirmasi ke Anda dulu.' },
         { q: 'Bisakah dikerjakan tanpa datang ke lokasi?', a: 'Bisa. Semua pekerjaan dilakukan jarak jauh. Foto usaha cukup dikirim lewat WhatsApp.' },
         { q: 'Bisakah orang asing mengganti nomor di profil saya?', a: 'Siapa pun bisa mengusulkan perubahan, dan terkadang Google menerapkannya. Karena itu ada paket Jaga Profil: usulan semacam itu kami pantau, tolak, dan data asli dikembalikan.' },
+        { q: 'Kapan saya membayar?', a: 'Setelah Anda mengundang kami dan undangannya sudah kami terima sebagai pengelola profil. Untuk paket bulanan, tagihan dikirim di awal tiap periode dan kami ingatkan sehari sebelum jatuh tempo.' },
+        { q: 'Berapa lama sampai perubahan terlihat?', a: 'Kami mulai bekerja di hari undangan diterima. Setiap perubahan diperiksa Google dulu sebelum tampil (biasanya beberapa menit, kadang lebih lama), dan sebagian fitur baru terbuka untuk pengelola baru setelah 7 hari.' },
         { q: 'Bagaimana kalau mau berhenti?', a: 'Beri tahu satu bulan sebelumnya. Profil tetap milik Anda sepenuhnya.' }
       ]
     };
